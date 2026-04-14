@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>药出周土 - 药材</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #F2E8D6;
+            font-family: "Microsoft Yahei", sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-bar {
+            width: 100%;
+            height: 80px;
+            background-color: #B36A3E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+        }
+
+        .nav-bar {
+            height: 60px;
+            background-color: #9A4A22;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-item {
+            padding: 10px 28px;
+            border-radius: 25px;
+            color: #F8E9D2;
+            font-family: "STKaiti", "KaiTi", "Microsoft Yahei", sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            background-color: #B96A3A;
+        }
+
+        .nav-item:hover {
+            background-color: #B96A3A;
+        }
+
+        .content-container {
+            flex: 1;
+            width: 100%;
+            padding: 30px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .title {
+            font-size: 32px;
+            color: #5A3921;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-family: "KaiTi";
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #8B5A2B;
+            margin-bottom: 40px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 20px;
+            width: 100%;
+            height: 100%;
+        }
+
+        .card {
+            background-color: #E9C79F;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #F2E8D6;
+        }
+
+        /* 弹出层样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.6);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            width: 700px;
+            background: #F8F0E3;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+            border: 3px solid #9A4A22;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            top: 18px;
+            right: 25px;
+            font-size: 28px;
+            color: #9A4A22;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: #B36A3E;
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 300px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            margin-bottom: 25px;
+            background-color: #F8F0E3;
+            border-radius: 8px;
+        }
+
+        .modal-title {
+            font-size: 28px;
+            color: #9A4A22;
+            margin-bottom: 20px;
+            text-align: center;
+            font-family: "KaiTi";
+            font-weight: bold;
+        }
+
+        .modal-desc {
+            font-size: 17px;
+            color: #5A3921;
+            line-height: 1.9;
+            text-align: justify;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="nav-bar">
+        <div class="nav-item" onclick="location.href='next-page.html'">序章</div>
+        <div class="nav-item" onclick="location.href='yaopu.html'">药铺</div>
+        <div class="nav-item active" onclick="location.href='yaocai.html'">药材</div>
+        <div class="nav-item" onclick="location.href='ditu.html'">药材分布图谱</div>
+            <div class="nav-item" onclick="window.location.href='tangdaimingyi.html'">唐代名医</div>
+               <div class="nav-item" onclick="location.href='zhili.html'">药材治理</div>
+    </div>
+</div>
+
+<div class="content-container">
+    <div class="title">百草精华</div>
+    <div class="subtitle">百载流芳 名贵药材</div>
+
+    <div class="grid">
+        <!-- 第一行：防风、白芍、黄芩、川芎、黄芪 -->
+        <div class="card" onclick="openModal('风','防风','防风味辛、甘，性微温，归膀胱、肝、脾经，具有祛风解表、胜湿止痛、止痉的功效。在唐代常用于治疗风寒感冒、头痛身痛以及风湿痹痛等症，其药性平和，祛风力强而不伤正气，是民间与药铺中极为常用的解表祛风药材，关中及秦岭一带多有出产。')"><div class="card-img" style="background-image: url('img/风.png')"></div></div>
+
+        <div class="card" onclick="openModal('白','白芍','白芍味苦、酸，性微寒，归肝、脾经，能养血调经、敛阴止汗、柔肝止痛、平抑肝阳。唐代多用来调理血虚萎黄、月经不调、自汗盗汗以及胁肋疼痛，是妇科与内科调理的重要药材，其质地温润，补而不腻，深受长安药肆与医者青睐。')"><div class="card-img" style="background-image: url('img/白.png')"></div></div>
+
+        <div class="card" onclick="openModal('黄','黄芩','黄芩味苦，性寒，归肺、胆、脾、大肠、小肠经，具有清热燥湿、泻火解毒、止血、安胎之效。唐代常用于湿热黄疸、肺热咳嗽、高热烦渴以及胎热不安等症，是清热泻火的要药，在关中湿热病症调理中应用极广，为药肆常备之品。')"><div class="card-img" style="background-image: url('img/黄.png')"></div></div>
+
+        <div class="card" onclick="openModal('川','川芎','川芎味辛，性温，归肝、胆、心包经，能活血行气、祛风止痛，被称为“血中气药”。唐代多用于头痛、痛经、瘀血腹痛以及风湿痹痛，尤其擅长调理各种头痛，故有“头痛不离川芎”之说。其行气活血之力强，是妇科与伤科方剂中极为重要的配伍药材。')"><div class="card-img" style="background-image: url('img/川.png')"></div></div>
+
+        <div class="card" onclick="openModal('黄1','黄芪','黄芪味甘，性微温，归脾、肺经，具有补气升阳、固表止汗、利水消肿、生津养血等功效。唐代军中与民间广泛使用，可增强体力、改善气虚乏力，是补气要药。戍边将士常用其调理身体，故也被称为护身益气之良品，在渭北、黄土高原一带盛产。')"><div class="card-img" style="background-image: url('img/黄1.png')"></div></div>
+
+        <!-- 第二行：当归、地黄、柴胡、甘草、白术 -->
+        <div class="card" onclick="openModal('当归','当归','当归味甘、辛，性温，归肝、心、脾经，能补血活血、调经止痛、润肠通便。作为唐代妇科第一要药，它常用于血虚萎黄、月经不调、经闭痛经，同时也寓意“归家应当”，寄托思念之情。其补血而不滞、活血而不伤正，是药铺中最常用也最具人文色彩的药材。')"><div class="card-img" style="background-image: url('img/当归.png')"></div></div>
+
+        <div class="card" onclick="openModal('帝皇','地黄','地黄味甘，性寒，归心、肝、肾经，可清热凉血、养阴生津。经炮制后为熟地黄，则补血滋阴、益精填髓，是滋补肝肾的上品。唐代宫廷与富贵人家常用其调理虚劳、精血亏虚，地黄在终南山一带品质上佳，是名贵滋补类药材。')"><div class="card-img" style="background-image: url('img/帝皇.png')"></div></div>
+
+        <div class="card" onclick="openModal('胡','柴胡','柴胡味苦、辛，性微寒，归肝、胆经，具有疏散退热、疏肝解郁、升举阳气的作用。唐代常用于感冒发热、寒热往来以及肝气郁结所致的胸胁胀痛，是调理少阳病症与情绪不畅的要药，尤其适合春季养肝疏郁，在关中药铺中应用极广。')"><div class="card-img" style="background-image: url('img/胡.png')"></div></div>
+
+        <div class="card" onclick="openModal('甘','甘草','甘草味甘，性平，归心、肺、脾、胃经，能补脾益气、清热解毒、祛痰止咳、缓急止痛、调和诸药。因其能缓和其他药材烈性，故被称为“国老”。在唐代几乎每张方剂都会配伍甘草，用以平衡药性、保护脾胃，是方剂中不可或缺的调和之品。')"><div class="card-img" style="background-image: url('img/甘.png')"></div></div>
+
+        <div class="card" onclick="openModal('白术','白术','白术味苦、甘，性温，归脾、胃经，具有健脾益气、燥湿利水、止汗、安胎的功效。唐代常用于脾虚食少、腹胀泄泻、痰饮眩晕以及表虚自汗等症，是调理脾胃虚弱的核心药材。其健脾燥湿之力温和持久，为长安百姓日常调理脾胃的常用药。')"><div class="card-img" style="background-image: url('img/白术.png')"></div></div>
+
+        <!-- 第三行：防风、桔梗、菊花、薄荷、麻黄 -->
+        <div class="card" onclick="openModal('药材001','防风','防风辛甘微温，归膀胱、肝、脾经，祛风解表、胜湿止痛、止痉。其质地柔润，祛风而不伤阴，是治疗风寒湿痹、外感风寒以及破伤风的常用药材。在唐代民间常用来煲汤驱寒，药肆中常年常备，是极为实用的平价良药。')"><div class="card-img" style="background-image: url('img/药材001.png')"></div></div>
+
+        <div class="card" onclick="openModal('庚','桔梗','桔梗味苦、辛，性平，归肺经，能宣肺、利咽、祛痰、排脓。唐代常用于咳嗽痰多、胸闷不畅、咽喉肿痛、声音嘶哑等症，其药性升散，专入肺经，是治疗肺系疾病的重要药材。关中一带多有野生，是药铺中常见的利咽化痰良品。')"><div class="card-img" style="background-image: url('img/庚.png')"></div></div>
+
+        <div class="card" onclick="openModal('菊花','菊花','菊花味甘、苦，性微寒，归肺、肝经，具有散风清热、平肝明目、清热解毒的功效。唐代常作茶饮，用于风热感冒、头痛眩晕、目赤肿痛，尤其适合肝火旺盛、用眼过度之人。长安及周边地区多有种植，既是药材也是养生花茶。')"><div class="card-img" style="background-image: url('img/菊花.png')"></div></div>
+
+        <div class="card" onclick="openModal('薄荷','薄荷','薄荷味辛，性凉，归肺、肝经，能疏散风热、清利头目、利咽透疹、疏肝行气。其气味芳香，唐代常用于风热感冒、头痛、咽喉肿痛、口舌生疮，也可制作香囊、提神醒脑。夏季使用尤为适宜，是药铺中极为常用的清凉解表药材。')"><div class="card-img" style="background-image: url('img/薄荷.png')"></div></div>
+
+        <div class="card" onclick="openModal('麻黄','麻黄','麻黄味辛、微苦，性温，归肺、膀胱经，具有发汗散寒、宣肺平喘、利水消肿的功效。唐代常用于风寒感冒、胸闷喘咳、风水浮肿，其发汗力强，是治疗外感风寒重症的重要药材。因药性峻猛，多由医师辨证使用，为药肆中严格管理的药材。')"><div class="card-img" style="background-image: url('img/麻黄.png')"></div></div>
+    </div>
+</div>
+
+<!-- 弹出层 -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div class="modal-img" id="modalImg"></div>
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-desc" id="modalDesc"></div>
+    </div>
+</div>
+
+<script>
+    function openModal(img, title, desc) {
+        document.getElementById("modalImg").style.backgroundImage = "url('img/"+img+".png')";
+        document.getElementById("modalTitle").innerText = title;
+        document.getElementById("modalDesc").innerText = desc;
+        document.getElementById("modal").style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("modal").style.display = "none";
+    }
+</script>
+
+</body>
+</html>

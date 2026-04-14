@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>药出周土 - 药材分布图谱</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #F2E8D6;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+
+        .top-bar {
+            width: 100%;
+            height: 80px;
+            background-color: #B36A3E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+        }
+
+        .nav-bar {
+            height: 60px;
+            background-color: #9A4A22;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-item {
+            padding: 10px 28px;
+            border-radius: 25px;
+            color: #F8E9D2;
+            font-family: "KaiTi";
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .nav-item.active,
+        .nav-item:hover {
+            background-color: #B96A3A;
+        }
+
+        .content-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .map-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            color: #5A3921;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-family: "KaiTi";
+        }
+
+        .intro-text {
+            font-size: 18px;
+            color: #5A3921;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        /* ====================== 重点在这里 ====================== */
+        .map-box {
+            /* 你自己随便设置宽和高！ */
+            width: 1300px;   /* 宽度 */
+            height: 1500px;   /* 高度 */
+            
+            margin: 0 auto;
+            border-radius: 12px;
+            background: url('img/地图.png') no-repeat center center;
+            background-size: 100% 100%; /* 图片填满整个盒子 */
+            background-color: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .cycle-section {
+            width: 100%;
+        }
+
+        .cycle-title {
+            font-size: 28px;
+            color: #5A3921;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+            font-family: "KaiTi";
+        }
+
+        .cycle-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .herb-card {
+            background-color: #E9C79F;
+            border-radius: 8px;
+            padding: 15px 20px;
+        }
+
+        .herb-name {
+            font-size: 20px;
+            color: #5A3921;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-family: "KaiTi";
+        }
+
+        .herb-info {
+            font-size: 16px;
+            color: #5A3921;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="nav-bar">
+        <div class="nav-item" onclick="window.location.href='next-page.html'">序章</div>
+        <div class="nav-item" onclick="window.location.href='yaopu.html'">药铺</div>
+        <div class="nav-item" onclick="window.location.href='yaocai.html'">药材</div>
+     
+        <div class="nav-item active">药材分布图谱</div>
+        <div class="nav-item" onclick="window.location.href='tangdaimingyi.html'">唐代名医</div>
+           <div class="nav-item" onclick="location.href='zhili.html'">药材治理</div>
+    </div>
+</div>
+
+<div class="content-container">
+    <div class="map-section">
+        <h1 class="section-title">唐代关中平原药材分布图谱</h1>
+        <div class="intro-text">
+            <p>关中平原，又称八百里秦川，南依秦岭，北临渭河，西靠陇山，东据崤山，地势平坦，土壤肥沃，气候温和，是唐代京畿道药材的主要产区。</p>
+            <p>图谱中标注了各区域的道地药材：秦岭北麓多生长款冬花、升麻等耐寒药材；华州盛产黄精、五味子、山茱萸等滋补药材；渭河平原则以枸杞、黄芪等养生药材闻名；雍州的丹参、玄参，岐州的秦艽也都是当地的名贵药材。</p>
+        </div>
+        <div class="map-box"></div>
+    </div>
+
+    <div class="cycle-section">
+        <h2 class="cycle-title">草药生长周期与发育阶段</h2>
+        <div class="cycle-grid">
+            <!-- 第1行 -->
+            <div class="herb-card">
+                <div class="herb-name">人参</div>
+                <div class="herb-info">
+                    <p>生长周期：5-7年（栽培品）</p>
+                    <p>发育阶段：第1年为三花（3片复叶），5年为巴掌（5片复叶），7年为二甲子（2个芦碗），10年为灯台子（三茎并列），年份越久药效越佳。</p>
+                </div>
+            </div>
+            <div class="herb-card">
+                <div class="herb-name">黄芪</div>
+                <div class="herb-info">
+                    <p>生长周期：2-3年</p>
+                    <p>发育阶段：多年生宿根，第一年为幼苗期，第二年开始根茎膨大，第三年达到最佳采收状态。</p>
+                </div>
+            </div>
+            <div class="herb-card">
+                <div class="herb-name">当归</div>
+                <div class="herb-info">
+                    <p>生长周期：二年生</p>
+                    <p>发育阶段：第一年为幼苗期，第二年抽薹开花，秋季茎叶枯萎时采收根茎。</p>
+                </div>
+            </div>
+            <div class="herb-card">
+                <div class="herb-name">甘草</div>
+                <div class="herb-info">
+                    <p>生长周期：多年生</p>
+                    <p>发育阶段：每年春季萌发，夏季生长旺盛，秋季茎叶变黄时采收根茎，可多年采收。</p>
+                </div>
+            </div>
+            <div class="herb-card">
+                <div class="herb-name">枸杞</div>
+                <div class="herb-info">
+                    <p>生长周期：多年生</p>
+                    <p>发育阶段：种植后2-3年开始结果，每年夏季果实成熟变红时采收，可多年持续结果。</p>
+                </div>
+            </div>
+
+            <!-- 第2行 -->
+            <div class="herb-card">
+                <div class="herb-name">白术</div>
+                <div class="herb-info">
+                    <p>生长周期：2年</p>
+                    <p>发育阶段：第一年为幼苗期，第二年根茎膨大，秋季茎叶枯萎时采收。</p>
+                </div>
+            </div>
+            <div class="herb-card">
+                <div class="herb-name">茯苓</div>
+                <div class="herb-info">
+                    <p>生长周期：1-2年</p>
+                    <p>发育阶段：为真菌菌核，依附于松树根部生长，秋季菌核成熟时采收。</p>
+                </div>
+            </div>
+            <div class="herb-card">
+                <div class="herb-name">川芎</div>
+                <div class="herb-info">
+                    <p>生长周期：2-3年</p>
+                    <p>发育阶段：第一年为幼苗期，第二年茎叶茂盛，夏季采挖根茎。</p>
+                </div>
+            </div>
+            <div class="herb-card">
+                <div class="herb-name">白芍</div>
+                <div class="herb-info">
+                    <p>生长周期：3-5年</p>
+                    <p>发育阶段：多年生草本，前2年为幼苗期，根茎逐渐膨大，第3-5年达到最佳采收状态。</p>
+                </div>
+            </div>
+            <div class="herb-card">
+                <div class="herb-name">黄精</div>
+                <div class="herb-info">
+                    <p>生长周期：多年生</p>
+                    <p>发育阶段：每年春季萌发，秋季茎叶枯萎时采挖根茎，分级蒸九晒成制黄精。</p>
+                </div>
+            </div>
+
+            <!-- 第3行 -->
+            <div class="herb-card">
+                <div class="herb-name">款冬花</div>
+                <div class="herb-info">
+                    <p>生长周期：多年生</p>
+                    <p>发育阶段：每年冬季十一月至十二月，在冰雪下长出花蕾，此时采摘药效最佳。</p>
+                </div>
+            </div>
+            <div class="herb-card">
+                <div class="herb-name">五味子</div>
+                <div class="herb-info">
+                    <p>生长周期：多年生</p>
+                    <p>发育阶段：种植后2-3年开始结果，每年秋季果实成熟变红时采收，可多年持续结果。</p>
+                </div>
+            </div>
+            <div class="herb-card">
+                <div class="herb-name">山茱萸</div>
+                <div class="herb-info">
+                    <p>生长周期：3-5年</p>
+                    <p>发育阶段：多年生乔木，种植后3-5年开始结果，秋季果实成熟变红时采收果肉。</p>
+                </div>
+            </div>
+            <div class="herb-card">
+                <div class="herb-name">丹参</div>
+                <div class="herb-info">
+                    <p>生长周期：12个月</p>
+                    <p>发育阶段：前期2个月为幼苗期，中期3-6个月茎叶生长旺盛，后期7-9个月开花结果，末期10-12个月根部达到最佳采收状态。</p>
+                </div>
+            </div>
+            <div class="herb-card">
+                <div class="herb-name">远志</div>
+                <div class="herb-info">
+                    <p>生长周期：2-3年</p>
+                    <p>发育阶段：第一年为幼苗期，第二年根茎开始膨大，第三年春季或秋季采收。</p>
+                </div>
+            </div>
+
+            <!-- 第4行 -->
+            <div class="herb-card">
+                <div class="herb-name">续断</div>
+                <div class="herb-info">
+                    <p>生长周期：2-3年</p>
+                    <p>发育阶段：多年生草本，第一年为幼苗期，第二年根茎膨大，秋季茎叶枯萎时采收。</p>
+                </div>
+            </div>
+            <div class="herb-card">
+                <div class="herb-name">沙参</div>
+                <div class="herb-info">
+                    <p>生长周期：2-3年</p>
+                    <p>发育阶段：第一年为幼苗期，第二年根茎开始膨大，秋季茎叶枯萎时采收。</p>
+                </div>
+            </div>
+            <div class="herb-card">
+                <div class="herb-name">玄参</div>
+                <div class="herb-info">
+                    <p>生长周期：2-3年</p>
+                    <p>发育阶段：第一年为幼苗期，第二年茎叶生长旺盛，秋季茎叶枯萎时采收根。</p>
+                </div>
+            </div>
+            <div class="herb-card">
+                <div class="herb-name">白蔹</div>
+                <div class="herb-info">
+                    <p>生长周期：2-3年</p>
+                    <p>发育阶段：多年生藤本，第一年为幼苗期，第二年根茎开始膨大，秋季茎叶枯萎时采收。</p>
+                </div>
+            </div>
+            <div class="herb-card">
+                <div class="herb-name">秦艽</div>
+                <div class="herb-info">
+                    <p>生长周期：3-5年</p>
+                    <p>发育阶段：多年生草本，第一年为幼苗期，第二年根茎膨大，春秋两季采收。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>药出周土 - 药材治理</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #F2E8D6;
+            font-family: "Microsoft Yahei", sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 顶部导航栏（与全局风格统一） */
+        .top-bar {
+            width: 100%;
+            height: 80px;
+            background-color: #B36A3E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .nav-bar {
+            height: 60px;
+            background-color: #9A4A22;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-item {
+            padding: 10px 28px;
+            border-radius: 25px;
+            color: #F8E9D2;
+            font-family: "STKaiti", "KaiTi", "Microsoft Yahei", sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            background-color: #B96A3A;
+        }
+
+        .nav-item:hover {
+            background-color: #B96A3A;
+        }
+
+        /* 右上角音乐控件 */
+        .music-control {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .music-select {
+            padding: 8px 16px;
+            border-radius: 20px;
+            background-color: #9A4A22;
+            color: #fff;
+            border: 2px solid #B36A3E;
+            font-family: "STKaiti", sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .music-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #9A4A22;
+            color: #fff;
+            border: 2px solid #B36A3E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* 主内容容器 */
+        .main-content {
+            flex: 1;
+            width: 96%;
+            margin: 20px auto;
+            background-color: #fff;
+            border-radius: 16px;
+            padding: 40px 60px;
+            overflow-y: auto;
+            text-align: center;
+        }
+
+        /* 标题样式 */
+        .title {
+            font-size: 36px;
+            color: #8B4513;
+            font-family: "STKaiti", "KaiTi", serif;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #A0522D;
+            font-family: "STKaiti", "KaiTi", serif;
+            margin-bottom: 30px;
+        }
+
+        /* 药材卡片网格 - 1:1 还原效果图 */
+        .herb-grid {
+            display: grid;
+            /* 5列布局，平均分配空间 */
+            grid-template-columns: repeat(5, 1fr);
+            gap: 24px; /* 卡片之间的间距 */
+        }
+
+        /* 单个卡片样式 */
+        .herb-card {
+            background-color: #F5E6C8;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .herb-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* 卡片图片 */
+        .card-img {
+            width: 100%;
+            height: 220px; /* 固定图片高度，与效果图一致 */
+            object-fit: cover;
+            background-color: #E8D5B7; /* 加载前的占位色 */
+        }
+
+        /* 卡片名称 */
+        .card-name {
+            padding: 12px;
+            font-size: 20px;
+            color: #8B4513;
+            font-weight: bold;
+            font-family: "STKaiti", "KaiTi", serif;
+        }
+
+        /* 响应式：在小屏幕上自动换行 */
+        @media (max-width: 1400px) {
+            .herb-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        @media (max-width: 768px) {
+            .herb-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <div class="top-bar">
+        <div class="nav-bar">
+            <div class="nav-item" onclick="location.href='next-page.html'">序章</div>
+            <div class="nav-item" onclick="location.href='yaopu.html'">药铺</div>
+            <div class="nav-item" onclick="location.href='yaocai.html'">药材</div>
+            <div class="nav-item" onclick="location.href='ditu.html'">药材分布图谱</div>
+            <div class="nav-item" onclick="location.href='tangdaimingyi.html'">唐代名医</div>
+            <div class="nav-item active">药材治理</div>
+        </div>
+
+        <!-- 右上角音乐控件 -->
+        <div class="music-control">
+            <select class="music-select">
+                <option>春江花月夜</option>
+                <option>高山流水</option>
+                <option>渔舟唱晚</option>
+            </select>
+            <button class="music-btn">⏸</button>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="main-content">
+        <h1 class="title">药材炮制工艺</h1>
+        <p class="subtitle">十种道地药材的古法制作</p>
+
+        <!-- 卡片容器 - 你需要在这里插入图片 -->
+        <div class="herb-grid">
+            <!-- 人参 -->
+            <div class="herb-card">
+                <img src="img/yao人参.png" alt="人参" class="card-img">
+                <div class="card-name">人参</div>
+            </div>
+            <!-- 当归 -->
+            <div class="herb-card">
+                <img src="img/yao当归.png" alt="当归" class="card-img">
+                <div class="card-name">当归</div>
+            </div>
+            <!-- 黄芪 -->
+            <div class="herb-card">
+                <img src="img/yao黄.png" alt="黄芪" class="card-img">
+                <div class="card-name">黄芪</div>
+            </div>
+            <!-- 甘草 -->
+            <div class="herb-card">
+                <img src="img/yao甘草.png" alt="甘草" class="card-img">
+                <div class="card-name">甘草</div>
+            </div>
+            <!-- 枸杞 -->
+            <div class="herb-card">
+                <img src="img/yao枸杞.png" alt="枸杞" class="card-img">
+                <div class="card-name">枸杞</div>
+            </div>
+            <!-- 白术 -->
+            <div class="herb-card">
+                <img src="img/yao白术.png" alt="白术" class="card-img">
+                <div class="card-name">白术</div>
+            </div>
+            <!-- 茯苓 -->
+            <div class="herb-card">
+                <img src="img/yao茯苓.png" alt="茯苓" class="card-img">
+                <div class="card-name">茯苓</div>
+            </div>
+            <!-- 川芎 -->
+            <div class="herb-card">
+                <img src="img/yao川芎.png" alt="川芎" class="card-img">
+                <div class="card-name">川芎</div>
+            </div>
+            <!-- 白芍 -->
+            <div class="herb-card">
+                <img src="img/yao白芍.png" alt="白芍" class="card-img">
+                <div class="card-name">白芍</div>
+            </div>
+            <!-- 黄精 -->
+            <div class="herb-card">
+                <img src="img/yao黄精.png" alt="黄精" class="card-img">
+                <div class="card-name">黄精</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

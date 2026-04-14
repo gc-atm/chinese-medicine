@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>药出周土</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .page-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #F2E8D6;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: url('img/首页.png') no-repeat center center / cover;
+            background-color: #F2E8D6;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+
+        .btn-container {
+            position: absolute;
+            left: 50%;
+            bottom: 2%;
+            transform: translateX(-50%);
+        }
+
+        .explore-btn {
+            padding: 14px 48px;
+            background-color: #ad5e1a;
+            border: none;
+            border-radius: 30px;
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .explore-btn:hover {
+            background-color: #D35400;
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-transition" id="transition"></div>
+
+<div class="btn-container">
+    <button class="explore-btn" onclick="goToNext()">开启探索之旅</button>
+</div>
+
+<script>
+    function goToNext() {
+        const transition = document.getElementById('transition');
+        transition.style.opacity = '1';
+        setTimeout(() => {
+            window.location.href = 'next-page.html';
+        }, 600);
+    }
+</script>
+</body>
+</html>

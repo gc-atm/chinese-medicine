@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>药出周土 - 药铺</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #F2E8D6;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ========== 完全和你页面一致的导航栏 ========== */
+        .top-bar {
+            width: 100%;
+            height: 80px;
+            background-color: #B36A3E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+        }
+
+        .nav-bar {
+            height: 60px;
+            background-color: #9A4A22;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-item {
+            padding: 10px 28px;
+            border-radius: 25px;
+            color: #F8E9D2;
+            font-family: "STKaiti", "KaiTi", "Microsoft Yahei", sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            background-color: #B96A3A;
+        }
+
+        .nav-item:hover {
+            background-color: #B96A3A;
+        }
+
+        /* ========== 主内容布局 ========== */
+        .content-container {
+            flex: 1;
+            display: flex;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .text-section {
+            width: 50%;
+            height: 100%;
+            background-color: #F2E8D6;
+            padding: 40px 50px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .text-section h1 {
+            font-size: 32px;
+            color: #5A3921;
+            margin-bottom: 24px;
+            font-weight: bold;
+        }
+
+        .text-section p {
+            font-size: 18px;
+            color: #5A3921;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-indent: 2em;
+        }
+
+        /* ========== 右侧药方区域 ========== */
+        .prescription-section {
+            width: 50%;
+            height: 100%;
+            background-color: #1a1a1a;
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            padding: 30px;
+            border-radius: 0 12px 12px 0;
+            overflow-y: auto;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            width: 32px;
+            height: 32px;
+            background-color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            color: #333;
+            z-index: 10;
+        }
+
+        /* ========== 药方卡片 ========== */
+        .prescription-card {
+            background-color: #f5e9d7;
+            border: 1px solid #d4a373;
+            border-radius: 8px;
+            padding: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .prescription-card h3 {
+            font-size: 18px;
+            color: #8b4513;
+            margin-bottom: 6px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #d4a373;
+        }
+
+        .prescription-card p {
+            font-size: 15px;
+            color: #333;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏（和你项目完全一致） -->
+    <div class="top-bar">
+        <div class="nav-bar">
+            <div class="nav-item" onclick="location.href='next-page.html'">序章</div>
+            <div class="nav-item active">药铺</div>
+            <div class="nav-item" onclick="location.href='yaocai.html'">药材</div>
+            <div class="nav-item" onclick="location.href='ditu.html'">药材分布图谱</div>
+                <div class="nav-item" onclick="window.location.href='tangdaimingyi.html'">唐代名医</div>
+        </div>
+    </div>
+
+    <!-- 内容区 -->
+    <div class="content-container">
+        <!-- 左侧文字 -->
+        <div class="text-section">
+            <h1>西市药肆的繁荣</h1>
+            <p>长安西市，是唐代最繁荣的商业街区之一，这里汇聚了来自各地的药材商。药肆里摆满了各种药材，从常见的甘草、枸杞，到珍贵的人参、鹿茸，应有尽有。</p>
+            <p>掌柜们个个都是供药的行家，他们能通过药材的形状、气味、色泽，判断出药材的产地和品质。顾客前来抓药，掌柜会仔细询问病症，然后精确地调配药材，确保药到病除。</p>
+            <p>药肆里还会挂着人体经络图，给来往的行人普及药材知识。这里不仅是药材交易的场所，更是传播医药文化的窗口，让普通老百姓也能了解到本草的神奇功效。</p>
+        </div>
+
+        <!-- 右侧药方 -->
+        <div class="prescription-section">
+            <div class="close-btn">×</div>
+
+            <div class="prescription-card">
+                <h3>风寒感冒</h3>
+                <p>药方：麻黄汤、麻黄、杏仁、甘草各三钱，水煎服。发汗解毒</p>
+            </div>
+            <div class="prescription-card">
+                <h3>风热感冒</h3>
+                <p>药方：金银花五钱，薄荷、牛蒡子各三钱，水煎服。清热解毒</p>
+            </div>
+            <div class="prescription-card">
+                <h3>脾胃虚弱</h3>
+                <p>药方：四君子汤、人参、茯苓、甘草各三钱，水煎服。益气健脾</p>
+            </div>
+            <div class="prescription-card">
+                <h3>气血不足</h3>
+                <p>药方：当归、川芎、白芍、熟地各三钱，水煎服。补血养血</p>
+            </div>
+            <div class="prescription-card">
+                <h3>咳嗽痰多</h3>
+                <p>药方：半夏、陈皮、茯苓、甘草各三钱，水煎服。燥湿化痰</p>
+            </div>
+            <div class="prescription-card">
+                <h3>失眠多梦</h3>
+                <p>药方：酸枣仁、茯苓、知母、川芎、甘草各三钱，水煎服。养血安神</p>
+            </div>
+            <div class="prescription-card">
+                <h3>关节疼痛</h3>
+                <p>药方：桑寄生、杜仲、牛膝各三钱，水煎服。祛风除湿</p>
+            </div>
+            <div class="prescription-card">
+                <h3>消化不良</h3>
+                <p>药方：山楂、神曲、陈皮各三钱，水煎服。消食化积</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 关闭按钮
+        const closeBtn = document.querySelector('.close-btn');
+        closeBtn.addEventListener('click', () => {
+            document.querySelector('.prescription-section').style.display = 'none';
+        });
+    </script>
+</body>
+</html>

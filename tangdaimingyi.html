@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>药出周土 - 唐代名医</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #F2E8D6;
+            font-family: "Microsoft Yahei", sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 顶部导航栏（和项目全局样式统一） */
+        .top-bar {
+            width: 100%;
+            height: 80px;
+            background-color: #B36A3E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+        }
+
+        .nav-bar {
+            height: 60px;
+            background-color: #9A4A22;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-item {
+            padding: 10px 28px;
+            border-radius: 25px;
+            color: #F8E9D2;
+            font-family: "STKaiti", "KaiTi", "Microsoft Yahei", sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            background-color: #B96A3A;
+        }
+
+        .nav-item:hover {
+            background-color: #B96A3A;
+        }
+
+        /* 右上角音乐控件 */
+        .music-control {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .music-select {
+            padding: 8px 16px;
+            border-radius: 20px;
+            background-color: #9A4A22;
+            color: #fff;
+            border: 2px solid #B36A3E;
+            font-family: "STKaiti", "KaiTi", sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .music-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #9A4A22;
+            color: #fff;
+            border: 2px solid #B36A3E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* 主内容容器 */
+        .main-content {
+            flex: 1;
+            width: 96%;
+            margin: 20px auto;
+            background-color: #fff;
+            border-radius: 16px;
+            padding: 40px 60px;
+            overflow-y: auto;
+        }
+
+        /* 标题区域 */
+        .title-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .main-title {
+            font-size: 36px;
+            color: #8B4513;
+            font-family: "STKaiti", "KaiTi", serif;
+            margin-bottom: 16px;
+            font-weight: bold;
+        }
+
+        .sub-title {
+            font-size: 18px;
+            color: #A0522D;
+            font-family: "STKaiti", "KaiTi", serif;
+        }
+
+        /* 名医卡片网格 */
+        .doctor-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        /* 单个卡片样式 */
+        .doctor-card {
+            background-color: #F5E6C8;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* 视频样式（替换原图片样式） */
+        .card-video {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background-color: #E8D5B7;
+        }
+
+        .card-info {
+            padding: 16px 20px;
+        }
+
+        .doctor-name {
+            font-size: 20px;
+            color: #8B4513;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-family: "STKaiti", "KaiTi", serif;
+        }
+
+        .doctor-desc {
+            font-size: 15px;
+            color: #5A3921;
+            line-height: 1.6;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+
+        /* 弹窗遮罩 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0,0,0,0.6);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 弹窗内容 */
+        .modal-content {
+            width: 90%;
+            max-width: 700px;
+            background-color: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            width: 32px;
+            height: 32px;
+            background-color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            color: #333;
+            z-index: 10;
+        }
+
+        /* 弹窗视频样式（替换原图片样式） */
+        .modal-video {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .modal-text {
+            padding: 24px;
+        }
+
+        .modal-name {
+            font-size: 24px;
+            color: #8B4513;
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-family: "STKaiti", "KaiTi", serif;
+        }
+
+        .modal-intro-title {
+            font-size: 18px;
+            color: #5A3921;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .modal-intro {
+            font-size: 16px;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 1200px) {
+            .doctor-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .doctor-grid {
+                grid-template-columns: 1fr;
+            }
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="top-bar">
+        <div class="nav-bar">
+            <div class="nav-item" onclick="location.href='next-page.html'">序章</div>
+            <div class="nav-item" onclick="location.href='yaopu.html'">药铺</div>
+            <div class="nav-item" onclick="location.href='yaocai.html'">药材</div>
+            <div class="nav-item" onclick="location.href='ditu.html'">药材分布图谱</div>
+            <div class="nav-item active">唐代名医</div>
+            <div class="nav-item" onclick="location.href='zhili.html'">药材治理</div>
+        </div>
+
+        <!-- 右上角音乐控件 -->
+        <div class="music-control">
+            <select class="music-select">
+                <option>春江花月夜</option>
+                <option>高山流水</option>
+                <option>渔舟唱晚</option>
+            </select>
+            <button class="music-btn">⏸</button>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="main-content">
+        <div class="title-section">
+            <h1 class="main-title">唐代名医录</h1>
+            <p class="sub-title">京畿道的杏林圣手</p>
+        </div>
+
+        <div class="doctor-grid">
+            <!-- 孙思邈卡片（tai001.mp4） -->
+            <div class="doctor-card" data-doctor="sun">
+                <video class="card-video" src="img/tai001.mp4" autoplay muted loop playsinline></video>
+                <div class="card-info">
+                    <h3 class="doctor-name">孙思邈</h3>
+                    <p class="doctor-desc">药王，《千金要方》作者</p>
+                </div>
+            </div>
+
+            <!-- 孟诜卡片（tai002.mp4） -->
+            <div class="doctor-card" data-doctor="meng">
+                <video class="card-video" src="img/tai002.mp4" autoplay muted loop playsinline></video>
+                <div class="card-info">
+                    <h3 class="doctor-name">孟诜</h3>
+                    <p class="doctor-desc">食疗学家，《食疗本草》作者</p>
+                </div>
+            </div>
+
+            <!-- 甄权卡片（tai003.mp4） -->
+            <div class="doctor-card" data-doctor="zhen">
+                <video class="card-video" src="img/tai003.mp4" autoplay muted loop playsinline></video>
+                <div class="card-info">
+                    <h3 class="doctor-name">甄权</h3>
+                    <p class="doctor-desc">针灸学家，《明堂人形图》作者</p>
+                </div>
+            </div>
+
+            <!-- 王焘卡片（tai004.mp4） -->
+            <div class="doctor-card" data-doctor="wang">
+                <video class="card-video" src="img/tai004.mp4" autoplay muted loop playsinline></video>
+                <div class="card-info">
+                    <h3 class="doctor-name">王焘</h3>
+                    <p class="doctor-desc">医学文献家，《外台秘要》作者</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 弹窗 -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <div class="modal-close" id="closeModal">&times;</div>
+            <video class="modal-video" id="modalVideo" autoplay muted loop playsinline></video>
+            <div class="modal-text">
+                <h2 class="modal-name" id="modalName"></h2>
+                <p class="modal-intro-title">人物介绍</p>
+                <p class="modal-intro" id="modalIntro"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 名医数据（替换为视频路径）
+        const doctorData = {
+            sun: {
+                name: "孙思邈",
+                video: "img/tai001.mp4",
+                intro: "唐代医学家，被尊为“药王”，著有《千金要方》《千金翼方》。他重视医德，提出“大医精诚”，系统总结了唐代以前的医学成就，对后世中医药发展影响深远。"
+            },
+            meng: {
+                name: "孟诜",
+                video: "img/tai002.mp4",
+                intro: "唐代食疗学家，著有《食疗本草》，是世界上现存最早的食疗专著。他开创了食疗医学的先河，将食物与药物结合，为中医食疗体系奠定了基础。"
+            },
+            zhen: {
+                name: "甄权",
+                video: "img/tai003.mp4",
+                intro: "唐代针灸学家，著有《明堂人形图》，是唐代针灸学的集大成者。他精通针灸脉理，整理了古代针灸穴位，为针灸学的标准化做出了重要贡献。"
+            },
+            wang: {
+                name: "王焘",
+                video: "img/tai004.mp4",
+                intro: "唐代医学文献家，著有《外台秘要》，整理了大量古代医方，保存了许多失传的医学文献。他耗费数十年时间，整理了从汉代到唐代的大量医学文献，将无数珍贵的医方保存下来，为后世的医学研究留下了宝贵的财富。"
+            }
+        };
+
+        // 弹窗元素
+        const modal = document.getElementById('modal');
+        const modalVideo = document.getElementById('modalVideo');
+        const modalName = document.getElementById('modalName');
+        const modalIntro = document.getElementById('modalIntro');
+        const closeModal = document.getElementById('closeModal');
+
+        // 卡片点击事件
+        document.querySelectorAll('.doctor-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const doctor = card.dataset.doctor;
+                const data = doctorData[doctor];
+                modalVideo.src = data.video;
+                modalName.textContent = data.name;
+                modalIntro.textContent = data.intro;
+                modal.style.display = 'flex';
+                // 弹窗视频自动播放
+                modalVideo.play();
+            });
+        });
+
+        // 关闭弹窗
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+            // 关闭时暂停弹窗视频
+            modalVideo.pause();
+        });
+
+        // 点击遮罩关闭
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                modalVideo.pause();
+            }
+        });
+    </script>
+</body>
+</html>

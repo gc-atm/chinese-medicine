@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>药出周土 - 药铺</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #F2E8D6;
+            font-family: "Microsoft Yahei", sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-bar {
+            width: 100%;
+            height: 80px;
+            background-color: #B36A3E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+        }
+
+        .nav-bar {
+            height: 60px;
+            background-color: #9A4A22;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-item {
+            padding: 10px 28px;
+            border-radius: 25px;
+            color: #F8E9D2;
+            font-family: "STKaiti", "KaiTi", "Microsoft Yahei", sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            background-color: #B96A3A;
+        }
+
+        .nav-item:hover {
+            background-color: #B96A3A;
+        }
+
+        .content-container {
+            flex: 1;
+            display: flex;
+            width: 100%;
+            padding: 20px;
+            gap: 0;
+        }
+
+        .text-section {
+            width: 50%;
+            height: 100%;
+            background-color: #F2E8D6;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-radius: 12px 0 0 12px;
+        }
+
+        .text-section h1 {
+            font-size: 32px;
+            color: #5A3921;
+            margin-bottom: 24px;
+            font-weight: bold;
+        }
+
+        .text-section p {
+            font-size: 18px;
+            color: #5A3921;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-indent: 2em;
+        }
+
+        /* 视频容器样式 */
+        .image-section {
+            width: 50%;
+            height: 100%;
+            position: relative;
+            border-radius: 0 12px 12px 0;
+            overflow: hidden;
+        }
+
+        /* 视频铺满全屏 */
+        .video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 👈 这里改成棕色国风按钮 */
+        .tip-text {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 16px;
+            padding: 10px 22px;
+            border-radius: 10px;
+            z-index: 9;
+            cursor: pointer;
+            
+            /* 棕色背景 + 白色文字 */
+            background-color: #9A4A22;
+            color: #fff;
+            border: 2px solid #B36A3E;
+        }
+
+        /* 鼠标悬浮效果 */
+        .tip-text:hover {
+            background-color: #B36A3E;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="nav-bar">
+            <div class="nav-item" onclick="location.href='next-page.html'">序章</div>
+            <div class="nav-item active" onclick="location.href='yaopu.html'">药铺</div>
+            <div class="nav-item" onclick="location.href='yaocai.html'">药材</div>
+            <div class="nav-item" onclick="location.href='ditu.html'">药材分布图谱</div>
+                <div class="nav-item" onclick="window.location.href='tangdaimingyi.html'">唐代名医</div>
+                   <div class="nav-item" onclick="location.href='zhili.html'">药材治理</div>
+        </div>
+    </div>
+
+    <div class="content-container">
+        <div class="text-section">
+            <h1>西市药肆的繁荣</h1>
+            <p>长安西市，是唐代最繁荣的商业街区之一，这里汇聚了来自各地的药材商。药肆里摆满了各种药材，从常见的甘草、枸杞，到珍贵的人参、鹿茸，应有尽有。</p>
+            <p>掌柜们个个都是供药的行家，他们能通过药材的形状、气味、色泽，判断出药材的产地和品质。顾客前来抓药，掌柜会仔细询问病症，然后精确地调配药材，确保药到病除。</p>
+            <p>药肆里还会挂着人体经络图，给来往的行人普及药材知识。这里不仅是药材交易的场所，更是传播医药文化的窗口，让普通老百姓也能了解到本草的神奇功效。</p>
+        </div>
+
+        <!-- 视频区域（替换了图片） -->
+        <div class="image-section">
+            <video 
+                class="video-bg" 
+                src="img/易方达人工智能ETF净申购.mp4" 
+                autoplay 
+                muted 
+                loop 
+                playsinline>
+            </video>
+            <!-- 👇 只修改了这里，添加跳转 zui.html -->
+            <div class="tip-text" onclick="location.href='zui.html'">点击人物查看药方竹简</div>
+        </div>
+    </div>
+</body>
+</html>

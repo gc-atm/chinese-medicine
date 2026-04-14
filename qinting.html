@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>药出周土 - 聆听药草传说</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            min-height: 100vh;
+            background-color: #F2E8D6;
+            font-family: "Microsoft Yahei", sans-serif;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* 导航栏（和之前所有页面100%统一） */
+        .top-bar {
+            width: 100%;
+            height: 80px;
+            background-color: #B36A3E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+            flex-shrink: 0;
+        }
+
+        .nav-bar {
+            height: 60px;
+            background-color: #9A4A22;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-item {
+            padding: 10px 28px;
+            border-radius: 25px;
+            color: #F8E9D2;
+            font-family: "STKaiti", "KaiTi", "Microsoft Yahei", sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            background-color: #B96A3A;
+        }
+
+        .nav-item:hover {
+            background-color: #B96A3A;
+        }
+
+        /* 主体内容容器 */
+        .content-container {
+            flex: 1;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 页面标题 */
+        .page-title {
+            font-size: 36px;
+            color: #5A3921;
+            font-weight: bold;
+            margin-bottom: 40px;
+            font-family: "KaiTi";
+            text-align: center;
+        }
+
+        /* 2列网格布局（1:1还原图文排版） */
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            width: 100%;
+        }
+
+        /* 单个传说卡片 */
+        .legend-card {
+            background-color: #E9C79F;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .legend-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* 卡片图片（占位，你替换自己的素材图） */
+        .card-img {
+            width: 100%;
+            height: 280px;
+            background-color: #f0e6d8;
+            background-size: cover;
+            background-position: center;
+            border-bottom: 3px solid #B36A3E;
+        }
+
+        /* 卡片文本区域 */
+        .card-content {
+            padding: 20px 25px;
+        }
+
+        .card-title {
+            font-size: 22px;
+            color: #5A3921;
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-family: "KaiTi";
+        }
+
+        .card-text {
+            font-size: 16px;
+            color: #5A3921;
+            line-height: 1.8;
+            text-align: justify;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 导航栏 -->
+<div class="top-bar">
+    <div class="nav-bar">
+        <!-- 👈 这里加了返回按钮 -->
+        <div class="nav-item" onclick="window.location.href='next-page.html'">返回</div>
+        <div class="nav-item active">聆听药草传说</div>
+    </div>
+</div>
+
+<!-- 主体内容 -->
+<div class="content-container">
+    <h1 class="page-title">聆听药草传说</h1>
+
+    <div class="legend-grid">
+        <!-- 1. 秦岭千年人参 -->
+        <div class="legend-card">
+            <div class="card-img" style="background-image: url('img/qin01.png');"></div>
+            <div class="card-content">
+                <h3 class="card-title">秦岭千年人参</h3>
+                <p class="card-text">唐代贞观年间，秦岭深山有一位采药人李阿公，母亲病重卧床不起，他听闻千年人参可起死回生，便进山寻找，历经半月，他在云雾缭绕的山里边发现了一株千年人参，其根茎如人形，周身有灵光环绕，他小心采回，煎汤给母亲服用，母亲竟奇迹般痊愈。此后，李阿公便在山中守护这株人参，只取其须叶救人，从不伤其根本。</p>
+            </div>
+        </div>
+
+        <!-- 2. 当归的归乡传说 -->
+        <div class="legend-card">
+            <div class="card-img" style="background-image: url('img/qin002.png');"></div>
+            <div class="card-content">
+                <h3 class="card-title">当归的归乡传说</h3>
+                <p class="card-text">唐代长安城外，有女子柳氏，丈夫被征入伍远赴西域，她每日在庭院中守望。一位老医者路过，见她思念成疾，便赠送一株药草、道：“此草名当归，食之可安心神，待你丈夫归来，此草便会开花。”柳氏每日将药草煎汤服用，三年后，丈夫果然凯旋而归，庭院中的当归也开出了淡紫色的花朵，从此，当归便有了“盼夫归”的寓意，成为女子思念丈夫的象征。</p>
+            </div>
+        </div>
+
+        <!-- 3. 黄芪救卒伍 -->
+        <div class="legend-card">
+            <div class="card-img" style="background-image: url('img/qin04.png');"></div>
+            <div class="card-content">
+                <h3 class="card-title">黄芪救卒伍</h3>
+                <p class="card-text">唐代开元年间，将士们长期戍边，风寒侵袭、体力耗损，不少人染病卧床。军医取京畿道本地黄芪，配伍其他药材，熬制成汤药给将士服用，将士们服药后体力渐复，重上战场。黄芪随卒伍征战四方，见证将士们的忠诚与坚守，成为京畿道药材中兼具风骨与济世之力的代表，被戍边将士奉为“护身神草”。</p>
+            </div>
+        </div>
+
+        <!-- 4. 甘草调和智慧 -->
+        <div class="legend-card">
+            <div class="card-img" style="background-image: url('img/qin03.png');"></div>
+            <div class="card-content">
+                <h3 class="card-title">甘草调和智慧</h3>
+                <p class="card-text">古时京畿道有位老药翁，善用本草治病，发现许多药材药性峻烈，单独使用易伤脾胃，而甘草能化解诸药烈性、调和药性，让方剂功效更温和持久。他将甘草广泛用于各类方剂中，治愈无数疑难杂症，还教百姓用甘草调和饮食、滋养脾胃。甘草以其温和之性，承载着古人的本草智慧，成为周土京畿道本草中不可或缺的“调和者”。</p>
+            </div>
+        </div>
+
+        <!-- 5. 终南枸杞长生 -->
+        <div class="legend-card">
+            <div class="card-img" style="background-image: url('img/qin05.png');"></div>
+            <div class="card-content">
+                <h3 class="card-title">终南枸杞长生</h3>
+                <p class="card-text">周土京畿道终南山，灵气充沛，盛产枸杞，相传食用终南枸杞可滋养身心、延年益寿。古时终南山有隐士，常年食用本地枸杞，修身养性，百岁仍精神矍铄。消息传开，百姓纷纷前往终南山采摘枸杞，用以养生。终南枸杞扎根终南山沃土，吸山林灵气，果肉饱满、药效醇厚，成为京畿道养生本草的代表，流传着“终南枸杞藏仙气，食之长生护安康”的佳话，承载着百姓对健康长寿的期许。</p>
+            </div>
+        </div>
+
+        <!-- 6. 黄精辟谷修道 -->
+        <div class="legend-card">
+            <div class="card-img" style="background-image: url('img/qin06.png');"></div>
+            <div class="card-content">
+                <h3 class="card-title">黄精辟谷修道</h3>
+                <p class="card-text">相传古时终南山有位修道之人，常年隐居山中，以黄精为食，辟谷修行，不食五谷仍精神充沛，最终修成正果。黄精在修道之人的培育下，药效愈发醇厚，成为京畿道地道药材。它见证了古人的修道初心，也承载着本草滋养身心、静心养性的特质，成为周土京畿道与修道文化相融的象征。</p>
+            </div>
+        </div>
+
+        <!-- 7. 款冬花救寒咳 -->
+        <div class="legend-card">
+            <div class="card-img" style="background-image: url('img/qin07.png');"></div>
+            <div class="card-content">
+                <h3 class="card-title">款冬花救寒咳</h3>
+                <p class="card-text">相传有一年冬日，京畿道爆发寒咳瘟疫，百姓苦不堪言，医者遍寻良药，发现款冬花生于寒冬，耐寒而开，能暖身润肺、止咳平喘。医者采集款冬花，配伍药材熬制汤药，百姓服药后寒咳渐愈。款冬花以其耐寒之性、济世之功，成为京畿道冬日里的“救命之花”，流传下一段救民于疾苦的传奇。</p>
+            </div>
+        </div>
+
+        <!-- 8. 五味子醒酒记 -->
+        <div class="legend-card">
+            <div class="card-img" style="background-image: url('img/qin08.png');"></div>
+            <div class="card-content">
+                <h3 class="card-title">五味子醒酒记</h3>
+                <p class="card-text">古时京畿道有一富商，嗜酒如命，久而久之损伤脾胃、肝火旺盛，酒后常神志不清。其家人寻得本地五味子，晒干后泡水给富商饮用，富商饮用后，醉酒症状渐消，脾胃也逐渐好转。此后，五味子醒酒的方法在京畿道流传开来，百姓皆用其解酒护肝，五味子也成为京畿道百姓日常养生的必备本草，续写着济世护民的佳话。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

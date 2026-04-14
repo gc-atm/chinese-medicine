@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>药出周土 - 探索</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #F2E8D6;
+            font-family: "Microsoft Yahei", sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-bar {
+            width: 100%;
+            height: 80px;
+            background-color: #B36A3E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+        }
+
+        .nav-bar {
+            height: 60px;
+            background-color: #9A4A22;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-item {
+            padding: 10px 28px;
+            border-radius: 25px;
+            color: #F8E9D2;
+            font-family: "STKaiti", "KaiTi", "Microsoft Yahei", sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            background-color: #B96A3A;
+        }
+
+        .nav-item:hover {
+            background-color: #B96A3A;
+        }
+
+        .content-container {
+            flex: 1;
+            display: flex;
+            width: 100%;
+            padding: 20px;
+            gap: 0;
+        }
+
+        /* 视频容器样式 */
+        .image-section {
+            width: 50%;
+            height: 100%;
+            position: relative;
+            border-radius: 12px 0 0 12px;
+            overflow: hidden;
+        }
+
+        /* 视频铺满样式 */
+        .video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .text-section {
+            width: 50%;
+            height: 100%;
+            background-color: #F2E8D6;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .text-section h1 {
+            font-size: 32px;
+            color: #5A3921;
+            margin-bottom: 24px;
+            font-weight: bold;
+        }
+
+        .text-section p {
+            font-size: 18px;
+            color: #5A3921;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-indent: 2em;
+        }
+
+        .btn-container {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .legend-btn {
+            padding: 12px 36px;
+            background-color: #E67E22;
+            border: none;
+            border-radius: 25px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .legend-btn:hover {
+            background-color: #D35400;
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="nav-bar">
+            <div class="nav-item active" onclick="location.href='next-page.html'">序章</div>
+            <div class="nav-item" onclick="location.href='yaopu.html'">药铺</div>
+            <div class="nav-item" onclick="location.href='yaocai.html'">药材</div>
+            <div class="nav-item" onclick="location.href='ditu.html'">药材分布图谱</div>
+                <div class="nav-item" onclick="window.location.href='tangdaimingyi.html'">唐代名医</div>
+                   <div class="nav-item" onclick="location.href='zhili.html'">药材治理</div>
+        </div>
+    </div>
+
+    <div class="content-container">
+        <!-- 视频区域（替换了原来的图片） -->
+        <div class="image-section">
+            <video 
+                class="video-bg" 
+                src="img/让采药老人水墨画动起来.mp4" 
+                autoplay 
+                muted 
+                loop 
+                playsinline>
+            </video>
+        </div>
+
+        <div class="text-section">
+            <h1>京畿道的药材秘境</h1>
+            <p>京畿道，唐代政治文化中心，秦岭山脉横贯其中，终南、华山耸峙，蕴藏着丰富的药材资源。这片土地孕育了无数珍贵的本草，见证了唐代医药文化的繁荣。</p>
+            <p>每至清晨，山间薄雾缭绕，采药人便背着竹篓，手持采药铲，踏入山林深处。他们熟知山中的每一种草药，知晓何时采摘药效最佳。</p>
+            <p>采药不仅是一门技艺，更是一种对自然的敬畏。采药人遵循着古老的规矩，不涸泽而渔，不焚林而猎，只取所需，留下生机，让这片山林的药材资源得以永续传承。</p>
+            
+            <div class="btn-container">
+                <button class="legend-btn" onclick="goToListen()">聆听草药传说</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+    function goToListen() {
+        window.location.href = "qinting.html";
+    }
+</script>
+</body>
+</html>
